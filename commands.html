@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Bizzy V7 command reference, setup guides and permission information.">
+<title>Bizzy Docs — Command Directory</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+<script defer src="assets/catalog.js"></script>
+<script defer src="assets/guides.js"></script>
+<script defer src="assets/site-config.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to commands</a>
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="index.html" aria-label="Bizzy website home"><span class="brand-mark">B<span>•</span></span><span class="brand-name">bizzy<span>docs</span></span></a>
+    <div class="sidebar-inner">
+      <div class="nav-section">Documentation</div>
+      <nav aria-label="Documentation">
+        <a class="nav-item" href="index.html"><span class="nav-icon">←</span> Website home</a>
+        <button class="nav-item selected" data-view="commands" id="all-nav"><span class="nav-icon">⌘</span> All commands <span class="nav-count" id="all-count"></span></button>
+        <button class="nav-item" data-view="guides"><span class="nav-icon">▤</span> Setup guides</button>
+        <button class="nav-item" data-view="permissions"><span class="nav-icon">◇</span> Permissions</button>
+        <button class="nav-item" data-view="changelog"><span class="nav-icon">◷</span> Changelog</button>
+      </nav>
+      <div class="nav-section categories-label">Command categories</div>
+      <nav aria-label="Command categories" id="category-nav"></nav>
+    </div>
+    <div class="sidebar-foot"><span class="release-dot"></span><span>V7 · Leaderboard V2 R13<small>Command reference</small></span></div>
+  </aside>
+  <button class="mobile-overlay" id="mobile-overlay" aria-label="Close navigation" hidden></button>
+  <main id="main" tabindex="-1">
+    <header class="topbar">
+      <button id="menu-toggle" class="icon-button hamburger" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">☰</button>
+      <div class="crumb"><span>Documentation</span><span class="slash">/</span><strong id="crumb-label">Commands</strong></div>
+      <div class="head-actions"><a id="support-link" class="top-link" hidden target="_blank" rel="noopener noreferrer">Support ↗</a><a id="invite-link" class="top-link" hidden target="_blank" rel="noopener noreferrer">Invite bot ↗</a><button class="header-search icon-button" id="focus-search" aria-label="Search commands"><span class="search-icon"></span><kbd>Ctrl K</kbd></button></div>
+    </header>
+    <div class="content">
+      <section id="command-view">
+        <div class="hero">
+          <div class="hero-breadcrumb"><span class="small-mark">B.</span> BIZZY / V7</div>
+          <div class="hero-text"><h1 id="page-title">Command directory</h1><p id="page-subtitle">Find a command, check its requirements, and copy the syntax straight into Discord.</p></div>
+          <div class="stats"><div><strong id="route-count">—</strong><span>Command routes</span></div><div><strong id="root-count">—</strong><span>Root commands</span></div><div><strong id="categories-count">—</strong><span>Categories</span></div></div>
+        </div>
+        <div class="search-wrap"><span class="search-icon"></span><input id="search" type="search" placeholder="Search commands, aliases, examples..." aria-label="Search commands" autocomplete="off"><button id="clear-search" class="icon-button clear-search" aria-label="Clear search" hidden>×</button><kbd> / </kbd></div>
+        <section id="quick-start" aria-label="Popular configuration commands">
+          <div class="section-heading"><h2>Quick access</h2><button class="text-button" data-view="guides">Setup guides <span>↗</span></button></div>
+          <div class="quick-grid" id="quick-grid"></div>
+        </section>
+        <div class="section-heading list-heading"><div><h2 id="results-title">All commands</h2><p id="results-meta" aria-live="polite"></p></div><label class="prefix-control"><span>Prefix</span><input id="prefix" value="," maxlength="8" aria-label="Command prefix" autocomplete="off" spellcheck="false"></label></div>
+        <div class="filter-bar"><div class="filters" role="group" aria-label="Filter by access"><button data-filter="all" class="filter active" aria-pressed="true">All</button><button data-filter="member" class="filter" aria-pressed="false">Member</button><button data-filter="staff" class="filter" aria-pressed="false">Staff</button><button data-filter="owner" class="filter" aria-pressed="false">Owner</button><button data-filter="mixed" class="filter" aria-pressed="false">Conditional</button></div><label class="sort-label">Sort <select id="sort"><option value="featured">Featured</option><option value="az">A–Z</option><option value="za">Z–A</option></select></label></div>
+        <div id="command-list" class="command-list"></div>
+        <div id="empty" class="empty" hidden><h3>No matching commands</h3><p>Try another keyword or clear the category and permission filters.</p><button id="reset-filters" class="solid-button">Reset filters</button></div>
+        <div class="pagination" id="pagination"><button class="outline-button" id="prev-page">← Previous</button><span id="page-info"></span><button class="outline-button" id="next-page">Next →</button></div>
+      </section>
+      <section id="info-view" hidden></section>
+      <footer><span class="footer-brand">BIZZY<span> / DOCS</span></span><span>Reference for V7 Leaderboard V2 R13 · Not a live bot dashboard</span></footer>
+    </div>
+  </main>
+</div>
+<dialog id="command-modal" aria-labelledby="modal-name"><div class="modal-header"><span id="modal-category" class="nav-section"></span><button id="close-modal" class="icon-button" aria-label="Close command details">×</button></div><div class="modal-content" id="modal-content"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p class="noscript">JavaScript is needed to browse the command directory.</p></noscript>
+</body>
+</html>

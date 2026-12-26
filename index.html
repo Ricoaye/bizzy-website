@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Bizzy is a premium Discord bot for security, moderation, VoiceMaster, community rewards, and more.">
+<title>Bizzy — Built for your community</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/home.css">
+<script defer src="assets/catalog.js"></script>
+<script defer src="assets/site-config.js"></script>
+<script defer src="assets/home.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+  <div class="header-inner">
+    <a class="wordmark" href="index.html" aria-label="Bizzy home"><span class="brand-symbol" aria-hidden="true">B<span>•</span></span><span>bizzy<span class="brand-period">.</span></span></a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Open site navigation" aria-controls="site-nav" aria-expanded="false"><span></span><span></span></button>
+    <nav id="site-nav" aria-label="Main navigation">
+      <a href="#features">Features</a><a href="commands.html">Commands</a><a href="commands.html#guides">Setup</a><a href="commands.html#changelog">Updates</a><a href="#access">Premium</a>
+    </nav>
+    <div class="header-actions"><a class="plain-link" data-config="dashboardUrl" hidden>Dashboard <span aria-hidden="true">↗</span></a><a class="btn btn-small btn-primary" data-cta href="#access">Get access <span aria-hidden="true">↗</span></a></div>
+  </div>
+</header>
+<main id="main">
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <a class="release" href="commands.html#changelog"><span class="release-mark"></span> V7 R13 <span class="muted-text">·</span> Leaderboard V2 <span class="arrow">↗</span></a>
+      <h1>Make your server <em>unforgettable.</em></h1>
+      <p class="hero-description">Security, moderation, voice rooms and powerful community tools. One premium Discord bot, built to keep your server running your way.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" data-cta href="#access">Get access <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-secondary" href="commands.html">Explore commands <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-foot"><span class="tiny-mark" aria-hidden="true">◇</span> Built for Discord communities. Configured by you.</div>
+    </div>
+    <div class="hero-visual">
+      <div class="orbit orbit-one" aria-hidden="true"></div><div class="orbit orbit-two" aria-hidden="true"></div>
+      <div class="chrome-mark" aria-hidden="true">B<span>.</span></div>
+      <div class="preview">
+        <div class="preview-top"><div class="preview-ident"><span class="mini-brand">B.</span><div><strong>Bizzy Studio</strong><span>Interactive preview</span></div></div><span class="preview-version">V7</span></div>
+        <div class="preview-tabs" role="tablist" aria-label="Feature preview">
+          <button role="tab" id="tab-security" data-preview="security" aria-controls="preview-content" aria-selected="true">Security</button>
+          <button role="tab" id="tab-voice" data-preview="voice" aria-controls="preview-content" aria-selected="false" tabindex="-1">Voice</button>
+          <button role="tab" id="tab-activity" data-preview="activity" aria-controls="preview-content" aria-selected="false" tabindex="-1">Activity</button>
+        </div>
+        <div id="preview-content" role="tabpanel" aria-labelledby="tab-security">
+          <div class="preview-title"><div><span class="preview-kicker">Protection</span><h2>Security suite</h2></div><span class="feature-icon" aria-hidden="true">⬡</span></div>
+          <div class="preview-list">
+            <div class="preview-row"><div><strong>Anti-Nuke</strong><span>Audit actions and thresholds</span></div><span class="preview-label">Configure</span></div>
+            <div class="preview-row"><div><strong>Anti-Raid</strong><span>Join protection and alerts</span></div><span class="preview-label">Configure</span></div>
+            <div class="preview-row"><div><strong>Invite filter</strong><span>Scoped exceptions and logs</span></div><span class="preview-label">Configure</span></div>
+          </div>
+          <a id="preview-command" class="preview-command" href="commands.html#command/antinuke"><code>,antinuke config</code><span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="floating-panel"><span class="float-icon" aria-hidden="true">⌘</span><div><strong><span data-count="routes">525</span> command routes</strong><span>Explore the full reference</span></div><a aria-label="Open the command directory" href="commands.html">↗</a></div>
+    </div>
+  </section>
+  <section class="numbers wrap" aria-label="Command reference statistics">
+    <div><strong data-count="routes">525</strong><span>Command routes</span></div>
+    <div><strong data-count="roots">317</strong><span>Root commands</span></div>
+    <div><strong data-count="categories">21</strong><span>Command categories</span></div>
+    <div><strong>V7 R13</strong><span>Documented release</span></div>
+  </section>
+  <section id="features" class="section wrap">
+    <div class="section-heading"><div><span class="eyebrow">One bot. More control.</span><h2>Everything your<br class="wide-break"> community needs.</h2></div><p>From high-trust moderation to the small details that make people stay. Build the server you want, without stitching together dozens of bots.</p></div>
+    <div class="feature-grid">
+      <article class="feature-card feature-large"><div class="card-top"><span class="feature-icon" aria-hidden="true">⬡</span><span class="feature-tag">Security</span></div><h3>Protect what you built.</h3><p>Anti-Nuke, Anti-Raid, invite filtering, protected roles and scoped whitelists.</p><div class="feature-detail"><span><i></i> Anti-Nuke administrators</span><span><i></i> Invite protection</span><span><i></i> Incident and audit logs</span></div><a href="commands.html#category/security" class="card-link">Security commands <span>↗</span></a></article>
+      <article class="feature-card feature-large"><div class="card-top"><span class="feature-icon" aria-hidden="true">◉</span><span class="feature-tag">VoiceMaster</span></div><h3>Make voice your own.</h3><p>Join-to-create rooms, private calls, ownership controls and a dedicated VoiceMaster setup.</p><div class="voice-sample" aria-hidden="true"><span class="voice-symbol">◉</span><div><strong>Temporary room</strong><span>Lock · Rename · Limit</span></div><span class="voice-bar"></span><span class="voice-bar short"></span><span class="voice-bar tall"></span><span class="voice-bar short"></span></div><a href="commands.html#category/voice" class="card-link">Voice commands <span>↗</span></a></article>
+      <article class="feature-card"><div class="card-top"><span class="feature-icon" aria-hidden="true">⚖︎</span><span class="feature-tag">Moderation</span></div><h3>Keep things in order.</h3><p>Jail workflows, role-based mutes, case history and permission-aware moderation.</p><a href="commands.html#category/moderation" class="card-link">Moderation commands <span>↗</span></a></article>
+      <article class="feature-card"><div class="card-top"><span class="feature-icon" aria-hidden="true">◇</span><span class="feature-tag">Rewards</span></div><h3>Make loyalty count.</h3><p>Personal booster roles, vanity status rewards and private-party vouches.</p><a href="commands.html#category/boosters" class="card-link">Reward commands <span>↗</span></a></article>
+      <article class="feature-card"><div class="card-top"><span class="feature-icon" aria-hidden="true">↗</span><span class="feature-tag">Activity</span></div><h3>See who's active.</h3><p>Six activity metrics, personal ranks and live leaderboards refreshed every 15 minutes.</p><a href="commands.html#category/activity" class="card-link">Activity commands <span>↗</span></a></article>
+      <article class="feature-card"><div class="card-top"><span class="feature-icon" aria-hidden="true">▤</span><span class="feature-tag">Community</span></div><h3>Give people a reason to stay.</h3><p>Tickets, giveaways, reactions, welcome systems and more community tools.</p><a href="commands.html#category/events" class="card-link">Community commands <span>↗</span></a></article>
+    </div>
+  </section>
+  <section class="section command-section wrap">
+    <div class="section-heading"><div><span class="eyebrow">Command reference</span><h2>Power, one command away.</h2></div><a class="text-link" href="commands.html">View all commands <span aria-hidden="true">↗</span></a></div>
+    <div class="command-showcase">
+      <form id="home-search" class="finder" action="commands.html" method="get"><label for="command-query">Find a command</label><div class="finder-row"><span class="search-glyph" aria-hidden="true"></span><input id="command-query" name="q" type="search" placeholder="Try antinuke, vanity, leaderboard..." autocomplete="off"><button type="submit" aria-label="Search command directory">Search <span>→</span></button></div><div id="suggestions" aria-live="polite"><a href="commands.html#command/settings">,settings config <span>→</span></a><a href="commands.html#command/vcconfig">,vcconfig <span>→</span></a><a href="commands.html#command/leaderboard">,leaderboard voice 7d <span>→</span></a></div></form>
+      <div class="command-snippets" aria-label="Popular commands"><div class="snippet-heading">Popular commands</div>
+        <div class="snippet"><a href="commands.html#command/antinuke"><code>,antinuke config</code><span>Open Anti-Nuke Studio</span></a><button data-copy=",antinuke config" aria-label="Copy antinuke config">Copy</button></div>
+        <div class="snippet"><a href="commands.html#command/vcconfig"><code>,vcconfig</code><span>Configure VoiceMaster</span></a><button data-copy=",vcconfig" aria-label="Copy vcconfig">Copy</button></div>
+        <div class="snippet"><a href="commands.html#command/vanity"><code>,vanity set days</code><span>Set vanity status text</span></a><button data-copy=",vanity set days" aria-label="Copy vanity set days">Copy</button></div>
+      </div>
+    </div>
+  </section>
+  <section class="section setup-section wrap">
+    <div class="section-heading"><div><span class="eyebrow">Getting started</span><h2>From invite to configured.</h2></div><p>Set up Bizzy in your server, with guides for individual systems and permission requirements.</p></div>
+    <div class="steps"><article><span class="step-mark">◇</span><h3>Get access</h3><p>Have your server authorized by Bizzy's owner. Invite access and authorization are separate.</p><a class="text-link" href="#access">Access details ↗</a></article><article><span class="step-mark">⚙︎</span><h3>Configure the basics</h3><p>Review server settings, bot role hierarchy, moderation logs and the systems you need.</p><a class="text-link" href="commands.html#guides">Setup guides ↗</a></article><article><span class="step-mark">⌘</span><h3>Make it yours</h3><p>Customize VoiceMaster, rewards, security settings and your command prefix.</p><a class="text-link" href="commands.html#permissions">Permission guide ↗</a></article></div>
+  </section>
+  <section id="access" class="access-section wrap">
+    <div class="access-panel">
+      <div><span class="eyebrow">Bizzy Premium</span><h2>Access built around<br>your community.</h2><p>Bizzy is an exclusive bot for authorized servers. Explore the full command reference before requesting access from the bot owner.</p><div class="access-actions"><a class="btn btn-primary" data-config="inviteUrl" hidden>Invite Bizzy ↗</a><a class="btn btn-primary" data-config="supportUrl" hidden>Request access ↗</a><a class="btn btn-secondary" data-config="dashboardUrl" hidden>Open dashboard ↗</a><a class="btn btn-secondary" href="commands.html">Browse commands →</a></div><p class="access-notice" id="access-notice">Public invite and support links have not been configured. Server access is managed by the bot owner.</p></div>
+      <div class="access-list"><div><span>⬡</span><strong>Protection & moderation</strong></div><div><span>◉</span><strong>VoiceMaster suite</strong></div><div><span>◇</span><strong>Booster & vanity perks</strong></div><div><span>↗</span><strong>Activity & leaderboards</strong></div><div><span>▤</span><strong>Community systems</strong></div></div>
+    </div>
+  </section>
+  <section class="section faq-section wrap">
+    <div><span class="eyebrow">Questions</span><h2>Good to know.</h2></div>
+    <div class="faq-list">
+      <details><summary>Can anyone invite Bizzy?<span aria-hidden="true">+</span></summary><p>Bizzy's exclusive edition requires server authorization by its owner, even if you have an installation link. Ask the owner for access.</p></details>
+      <details><summary>What is the command prefix?<span aria-hidden="true">+</span></summary><p>This documentation starts with the comma prefix (<code>,</code>). Your server may use a different prefix. Change the prefix field in the command directory to match your server.</p></details>
+      <details><summary>How do I configure each system?<span aria-hidden="true">+</span></summary><p>Open the <a href="commands.html#guides">setup guides</a> for step-by-step instructions and the <a href="commands.html#permissions">permission reference</a> for required access. Configuration happens inside Discord.</p></details>
+      <details><summary>Does this site show live bot status?<span aria-hidden="true">+</span></summary><p id="status-explanation">The public website and command directory are static documentation. They do not monitor Discord or Railway in real time.</p><a class="text-link" data-config="statusUrl" hidden>View bot status ↗</a></details>
+    </div>
+  </section>
+</main>
+<footer class="footer"><div class="wrap footer-inner"><div class="footer-brand"><a class="wordmark" href="index.html"><span class="brand-symbol" aria-hidden="true">B<span>•</span></span><span>bizzy<span class="brand-period">.</span></span></a><p>Built for Discord communities.</p></div><div class="footer-links"><a href="commands.html">Commands</a><a href="commands.html#guides">Setup</a><a href="commands.html#changelog">Changelog</a><a data-config="supportUrl" hidden>Support</a><a data-config="statusUrl" hidden>Status</a><a data-config="termsUrl" hidden>Terms</a><a data-config="privacyUrl" hidden>Privacy</a></div><div class="footer-bottom"><span>© <span id="year">2026</span> Bizzy.</span><span>Not affiliated with Discord.</span></div></div></footer>
+<div id="copy-status" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
