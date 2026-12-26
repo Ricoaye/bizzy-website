@@ -171,3 +171,38 @@ if(initialQuery && state.view==='commands' && !location.hash.startsWith('#comman
   state.query=initialQuery.slice(0,180);$('search').value=state.query;state.page=1;renderCommands();
 }
 })();
+
+// Bizzy Obsidian branding — assets-only upgrade; does not modify site-config.js.
+(() => {
+  'use strict';
+  const logoUrl = 'assets/logo.webp';
+  // Use the exact original photo everywhere. CSS displays it in grayscale.
+  function makeImage(className) {
+    const img = document.createElement('img');
+    img.src = logoUrl;
+    img.alt = '';
+    img.className = className;
+    img.decoding = 'async';
+    return img;
+  }
+  document.querySelectorAll('.brand-symbol, .brand-mark, .mini-brand, .small-mark').forEach(mark => {
+    mark.replaceChildren(makeImage('bizzy-logo-image'));
+    mark.setAttribute('aria-hidden','true');
+  });
+  // Also support a logo previously substituted by the site owner.
+  document.querySelectorAll('.wordmark img.custom-logo, .brand img.custom-logo').forEach(img => {
+    img.src = logoUrl;
+    if (!img.alt) img.alt = 'Bizzy';
+  });
+  const art = document.querySelector('.chrome-mark');
+  if (art) art.replaceChildren(makeImage('hero-brand-logo'));
+  // Reuse the existing icon tag so no edits to the user's HTML are required.
+  let favicon = document.querySelector('link[rel="icon"]');
+  if (!favicon) {
+    favicon = document.createElement('link');
+    favicon.rel = 'icon';
+    document.head.append(favicon);
+  }
+  favicon.type = 'image/webp';
+  favicon.href = logoUrl;
+})();
