@@ -5,7 +5,7 @@ const $=id=>document.getElementById(id);
 const pageSize=15;
 const state={view:'commands',category:'all',query:'',filter:'all',sort:'featured',page:1,prefix:data.meta.prefix||',',modal:null};
 const icons={setup:'⚙',security:'⬡',access:'◇',moderation:'⚖',cases:'≡',channels:'#',purge:'▱',roles:'♢',voice:'◉',boosters:'✦',vouch:'✧',activity:'↗',tickets:'▤',automation:'⚡',backup:'▣',economy:'◈',social:'◎',events:'★',expressions:'☺',utility:'⌘',other:'…'};
-const popular=['help','adminhelp','settings','settings config','vcconfig','boostroles','boosterstyle','antinuke','antiraid','fakeperm','rolelimit','godmanager','snipeconfig','userinfo','membercount','mvc','ticketcategory','vouchconfig','role','stripstaff','jail','unjail'];
+const popular=['help','adminhelp','webboard','performance','trigger','rolerules','poll create','settings','settings config','vcconfig','boostroles','boosterstyle','antinuke','antiraid','fakeperm','rolelimit','godmanager','snipeconfig','userinfo','membercount','mvc','ticketcategory','vouchconfig','role','stripstaff','jail','unjail'];
 const quick=[['settings','⚙','Server settings','settings config'],['vcconfig','◉','VoiceMaster','vcconfig'],['boosterstyle','◇','Booster Studio','boosterstyle'],['antinuke','⬡','Anti-Nuke','antinuke config']];
 const byName=new Map(data.commands.map(c=>[c.name,c]));
 const catBy=new Map(data.categories.map(c=>[c.id,c]));
@@ -117,7 +117,7 @@ function infoHeader(title,subtitle){const header=el('div','info-hero');header.ap
 function renderInfo(){
  const section=$('info-view');section.replaceChildren();
  if(state.view==='guides'){
- $('crumb-label').textContent='Setup guides';section.append(infoHeader('Setup guides','Practical configuration steps from the V7 release. Replace placeholder names and test changes in a staging guild.'));
+ $('crumb-label').textContent='Setup guides';section.append(infoHeader('Setup guides','Practical configuration steps from the V8 release. Replace placeholder names and test changes in a staging guild.'));
  const grid=el('div','guide-grid');for(const g of guides){
  const box=el('article','guide-card'),head=el('div','guide-top');head.append(el('h2','',g.title),el('span','quick-icon',g.icon));box.append(head,el('p','',g.summary));
  const steps=el('ol');g.steps.forEach(x=>steps.append(el('li','',x)));box.append(steps);
@@ -132,7 +132,7 @@ function renderInfo(){
  const fake=el('article','permission-card');fake.append(el('h2','','Virtual staff permissions'),el('p','','Fake Moderator covers selected moderation actions. Fake Administrator V2 adds eligible ban/warning and restricted role assignment actions; Fake Co-Owner covers the eligible command bundle, not owner powers. Legacy Fake Administrator remains separately supported.'),syntax('fakeperm config'),syntax('fakeperm permissions'),syntax('rolelimit config'),el('p','','Delegated assignments need an enabled Role Limits allowlist. Discord hierarchy, protected roles, immunity, whitelist, command restrictions and server policy still apply.'));section.append(fake);
  const note=el('article','permission-card');note.append(el('h2','','How to read access labels'),el('p','','Member/contextual commands can still require room ownership, eligibility or opt-in. Staff labels refer to built-in default gates; owner controls may be narrower. Conditional commands have action-dependent checks. The website is public documentation and never authorizes or executes a Discord action.'));section.append(note);
  }else if(state.view==='changelog'){
- $('crumb-label').textContent='Changelog';section.append(infoHeader('Release history','Notable changes leading to the currently documented V7 release.'));
+ $('crumb-label').textContent='Changelog';section.append(infoHeader('Release history','Notable changes leading to the currently documented V8 release.'));
  for(const r of window.BIZZY_CHANGELOG){const card=el('article','release-card');card.append(el('h2','',r.title),el('p','',r.summary));const ul=el('ul');r.items.forEach(x=>ul.append(el('li','',x)));card.append(ul);section.append(card);}
  }
 }
@@ -205,4 +205,215 @@ if(initialQuery && state.view==='commands' && !location.hash.startsWith('#comman
   }
   favicon.type = 'image/webp';
   favicon.href = logoUrl;
+})();
+
+// Bizzy Obsidian Motion — independent of catalogue, configuration and command actions.
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  const home = !!document.querySelector('.hero-copy');
+  const controlHost = document.querySelector(home ? '.hero-foot' : '.head-actions');
+  if (!controlHost || !window.matchMedia) return;
+  root.dataset.bizzyPage = home ? 'home' : 'docs';
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const storageKey = 'bizzy-motion-preference';
+  let paused = false;
+  try { paused = localStorage.getItem(storageKey) === 'off'; } catch (_) {}
+  let enabled = false;
+  let introPlayed = false;
+  let introTimer;
+  let progressFrame = 0;
+  const counters = new Map();
+  const completedCounters = new WeakSet();
+  const seen = new WeakSet();
+  const pointerResets = [];
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'bizzy-motion-control';
+  const icon = document.createElement('span');
+  icon.className = 'bizzy-motion-icon';
+  icon.setAttribute('aria-hidden','true');
+  const label = document.createElement('span');
+  label.className = 'bizzy-motion-label';
+  button.append(icon,label);
+  controlHost.append(button);
+
+  const progress = document.createElement('div');
+  progress.className = 'bizzy-motion-progress';
+  progress.setAttribute('aria-hidden','true');
+  document.body.append(progress);
+
+  function updateProgress() {
+    progressFrame = 0;
+    if (!enabled) return;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const value = max > 0 ? Math.max(0,Math.min(1,window.scrollY/max)) : 0;
+    root.style.setProperty('--bizzy-progress', String(value));
+  }
+  function requestProgress() {
+    if (enabled && !progressFrame) progressFrame=requestAnimationFrame(updateProgress);
+  }
+  window.addEventListener('scroll',requestProgress,{passive:true});
+  window.addEventListener('resize',requestProgress,{passive:true});
+
+  function finishCounter(el) {
+    const active = counters.get(el);
+    if (active) {
+      cancelAnimationFrame(active.frame);
+      el.textContent = active.text;
+      counters.delete(el);
+    }
+    completedCounters.add(el);
+  }
+  function count(el) {
+    if (!enabled || completedCounters.has(el) || counters.has(el)) return;
+    const text = el.textContent.trim();
+    if (!/^\d[\d,]*$/.test(text)) return;
+    const goal = Number(text.replace(/,/g,''));
+    if (!Number.isSafeInteger(goal) || goal<1) return;
+    const screenReader = document.createElement('span');
+    screenReader.className='bizzy-motion-sr';
+    screenReader.textContent=text;
+    const visible=document.createElement('span');
+    visible.setAttribute('aria-hidden','true');
+    visible.className='bizzy-count-visual';
+    visible.textContent='0';
+    el.replaceChildren(screenReader,visible);
+    const measure = {text,frame:0,start:null};
+    counters.set(el,measure);
+    const duration=900;
+    function tick(now) {
+      if(!enabled || document.hidden || !el.isConnected) {finishCounter(el);return;}
+      if(measure.start===null) measure.start=now;
+      const p=Math.min(1,(now-measure.start)/duration);
+      const value=Math.round(goal*(1-Math.pow(1-p,3)));
+      visible.textContent=text.includes(',')?value.toLocaleString('en-US'):String(value);
+      if(p===1) finishCounter(el);
+      else measure.frame=requestAnimationFrame(tick);
+    }
+    measure.frame=requestAnimationFrame(tick);
+  }
+
+  // Reveal only after entering the viewport. Never pre-hide content, even if JS fails.
+  const revealTargets = home ? [...document.querySelectorAll(
+    '.section-heading,.feature-card,.command-showcase,.steps article,.access-panel,.faq-section > div:first-child,.faq-list details'
+  )] : [];
+  revealTargets.forEach((el,index)=>el.style.setProperty('--motion-delay',String((index%3)*55)+'ms'));
+  const ambientTargets=home?[...document.querySelectorAll('.hero,.voice-sample')]:[];
+  const numberSection=home?document.querySelector('.numbers'):null;
+  const io = typeof IntersectionObserver==='function' ? new IntersectionObserver(entries=>{
+    for(const entry of entries) {
+      const el=entry.target;
+      if(ambientTargets.includes(el)){
+        el.classList.toggle('motion-visible',entry.isIntersecting && enabled);
+        continue;
+      }
+      if(!entry.isIntersecting || !enabled)continue;
+      if(el===numberSection) {
+        el.querySelectorAll('strong[data-count]').forEach(count);
+        io.unobserve(el);
+        continue;
+      }
+      if(!seen.has(el)){
+        seen.add(el);
+        el.classList.add('motion-arrive');
+      }
+      io.unobserve(el);
+    }
+  },{threshold:0.08,rootMargin:'0px 0px -6px 0px'}) : null;
+  function observe() {
+    if(!io)return;
+    ambientTargets.forEach(el=>io.observe(el));
+    revealTargets.filter(el=>!seen.has(el)).forEach(el=>io.observe(el));
+    if(numberSection && [...numberSection.querySelectorAll('strong[data-count]')].some(el=>!completedCounters.has(el))) io.observe(numberSection);
+  }
+  function halt() {
+    if(io)io.disconnect();
+    ambientTargets.forEach(el=>el.classList.remove('motion-visible'));
+    revealTargets.forEach(el=>el.classList.remove('motion-arrive'));
+    [...counters.keys()].forEach(finishCounter);
+    pointerResets.forEach(reset=>reset());
+    root.classList.remove('bizzy-intro');
+    clearTimeout(introTimer);
+    if(progressFrame){cancelAnimationFrame(progressFrame);progressFrame=0;}
+  }
+  function sync() {
+    const next=!reduced.matches && !paused;
+    if(enabled!==next){
+      enabled=next;
+      root.classList.toggle('bizzy-motion-on',enabled);
+      root.classList.toggle('bizzy-motion-off',!enabled);
+      if(enabled){
+        if(!introPlayed) {
+          root.classList.add('bizzy-intro');introPlayed=true;
+          introTimer=setTimeout(()=>root.classList.remove('bizzy-intro'),1550);
+        }
+        observe();
+        requestProgress();
+      }else halt();
+    }else{
+      root.classList.toggle('bizzy-motion-on',enabled);
+      root.classList.toggle('bizzy-motion-off',!enabled);
+    }
+    button.hidden=reduced.matches;
+    label.textContent=enabled?'Pause motion':'Resume motion';
+    button.setAttribute('aria-label',label.textContent);
+    button.title=label.textContent;
+  }
+  button.addEventListener('click',()=>{
+    paused=!paused;
+    try{localStorage.setItem(storageKey,paused?'off':'on');}catch(_){}
+    sync();
+  });
+  const preferenceChanged=()=>sync();
+  if(reduced.addEventListener)reduced.addEventListener('change',preferenceChanged);
+  else if(reduced.addListener)reduced.addListener(preferenceChanged);
+  window.addEventListener('storage',e=>{
+    if(e.key===storageKey){paused=e.newValue==='off';sync();}
+  });
+  document.addEventListener('visibilitychange',()=>{
+    root.classList.toggle('bizzy-background',document.hidden);
+    if(document.hidden)[...counters.keys()].forEach(finishCounter);
+    else requestProgress();
+  });
+
+  // Small pointer-driven glow, limited to desktop hover. All positions reset on exit.
+  if(home) {
+    const visual = document.querySelector('.hero-visual');
+    for(const el of document.querySelectorAll('.hero,.feature-card')){
+      let frame=0,px=0,py=0;
+      const reset=()=>{
+        if(frame){cancelAnimationFrame(frame);frame=0;}
+        el.style.removeProperty('--motion-x');
+        el.style.removeProperty('--motion-y');
+        if(el.classList.contains('hero')&&visual){
+          visual.style.removeProperty('--motion-px');
+          visual.style.removeProperty('--motion-py');
+        }
+      };
+      pointerResets.push(reset);
+      el.addEventListener('pointermove',e=>{
+        if(!enabled||!finePointer.matches||e.pointerType!=='mouse')return;
+        px=e.clientX;py=e.clientY;
+        if(frame)return;
+        frame=requestAnimationFrame(()=>{
+          frame=0;
+          if(!enabled)return;
+          const rect=el.getBoundingClientRect();
+          const x=Math.max(0,Math.min(1,(px-rect.left)/Math.max(1,rect.width)));
+          const y=Math.max(0,Math.min(1,(py-rect.top)/Math.max(1,rect.height)));
+          el.style.setProperty('--motion-x',(x*100).toFixed(1)+'%');
+          el.style.setProperty('--motion-y',(y*100).toFixed(1)+'%');
+          if(el.classList.contains('hero')&&visual){
+            visual.style.setProperty('--motion-px',((x-.5)*15).toFixed(1)+'px');
+            visual.style.setProperty('--motion-py',((y-.5)*12).toFixed(1)+'px');
+          }
+        });
+      },{passive:true});
+      el.addEventListener('pointerleave',reset,{passive:true});
+      el.addEventListener('pointercancel',reset,{passive:true});
+    }
+  }
+  sync();
 })();

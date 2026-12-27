@@ -11,6 +11,9 @@
 <script defer src="assets/catalog.js"></script>
 <script defer src="assets/site-config.js"></script>
 <script defer src="assets/home.js"></script>
+<link rel="stylesheet" href="assets/public.css">
+<script defer src="assets/public-config.js"></script>
+<script defer src="assets/public.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -19,7 +22,7 @@
     <a class="wordmark" href="index.html" aria-label="Bizzy home"><span class="brand-symbol" aria-hidden="true">B<span>•</span></span><span>bizzy<span class="brand-period">.</span></span></a>
     <button class="nav-toggle" id="nav-toggle" aria-label="Open site navigation" aria-controls="site-nav" aria-expanded="false"><span></span><span></span></button>
     <nav id="site-nav" aria-label="Main navigation">
-      <a href="#features">Features</a><a href="commands.html">Commands</a><a href="commands.html#guides">Setup</a><a href="commands.html#changelog">Updates</a><a href="#access">Premium</a>
+      <a href="#features">Features</a><a href="commands.html">Commands</a><a href="leaderboards.html">Leaderboards</a><a href="commands.html#guides">Setup</a><a href="commands.html#changelog">Updates</a><a href="#access">Premium</a>
     </nav>
     <div class="header-actions"><a class="plain-link" data-config="dashboardUrl" hidden>Dashboard <span aria-hidden="true">↗</span></a><a class="btn btn-small btn-primary" data-cta href="#access">Get access <span aria-hidden="true">↗</span></a></div>
   </div>
@@ -27,7 +30,7 @@
 <main id="main">
   <section class="hero wrap">
     <div class="hero-copy">
-      <a class="release" href="commands.html#changelog"><span class="release-mark"></span> V7 R13 <span class="muted-text">·</span> Leaderboard V2 <span class="arrow">↗</span></a>
+      <a class="release" href="commands.html#changelog"><span class="release-mark"></span> V8 R15 <span class="muted-text">·</span> Community <span class="arrow">↗</span></a>
       <h1>Make your server <em>unforgettable.</em></h1>
       <p class="hero-description">Security, moderation, voice rooms and powerful community tools. One premium Discord bot, built to keep your server running your way.</p>
       <div class="hero-actions">
@@ -40,7 +43,7 @@
       <div class="orbit orbit-one" aria-hidden="true"></div><div class="orbit orbit-two" aria-hidden="true"></div>
       <div class="chrome-mark" aria-hidden="true">B<span>.</span></div>
       <div class="preview">
-        <div class="preview-top"><div class="preview-ident"><span class="mini-brand">B.</span><div><strong>Bizzy Studio</strong><span>Interactive preview</span></div></div><span class="preview-version">V7</span></div>
+        <div class="preview-top"><div class="preview-ident"><span class="mini-brand">B.</span><div><strong>Bizzy Studio</strong><span>Interactive preview</span></div></div><span class="preview-version">V8</span></div>
         <div class="preview-tabs" role="tablist" aria-label="Feature preview">
           <button role="tab" id="tab-security" data-preview="security" aria-controls="preview-content" aria-selected="true">Security</button>
           <button role="tab" id="tab-voice" data-preview="voice" aria-controls="preview-content" aria-selected="false" tabindex="-1">Voice</button>
@@ -56,14 +59,36 @@
           <a id="preview-command" class="preview-command" href="commands.html#command/antinuke"><code>,antinuke config</code><span aria-hidden="true">↗</span></a>
         </div>
       </div>
-      <div class="floating-panel"><span class="float-icon" aria-hidden="true">⌘</span><div><strong><span data-count="routes">525</span> command routes</strong><span>Explore the full reference</span></div><a aria-label="Open the command directory" href="commands.html">↗</a></div>
+      <div class="floating-panel"><span class="float-icon" aria-hidden="true">⌘</span><div><strong><span data-count="routes">584</span> command routes</strong><span>Explore the full reference</span></div><a aria-label="Open the command directory" href="commands.html">↗</a></div>
     </div>
   </section>
   <section class="numbers wrap" aria-label="Command reference statistics">
-    <div><strong data-count="routes">525</strong><span>Command routes</span></div>
-    <div><strong data-count="roots">317</strong><span>Root commands</span></div>
+    <div><strong data-count="routes">584</strong><span>Command routes</span></div>
+    <div><strong data-count="roots">330</strong><span>Root commands</span></div>
     <div><strong data-count="categories">21</strong><span>Command categories</span></div>
-    <div><strong>V7 R13</strong><span>Documented release</span></div>
+    <div><strong>V8 R15</strong><span>Documented release</span></div>
+  </section>
+  <section id="live" class="section wrap live-section" aria-labelledby="live-title">
+    <div class="section-heading"><div><span class="eyebrow">Live bot statistics</span><h2 id="live-title">Bizzy in numbers.</h2></div><p>Live snapshots from the bot, independent of your command reference. Updated every 30 seconds when connected.</p></div>
+    <div class="public-overview">
+      <article class="public-panel stats-panel" id="live-stats">
+        <div class="public-panel-head"><div><h3>Network overview</h3><p id="stats-detail">Connecting to the public API…</p></div><span class="public-status" id="stats-status" role="status"><i></i><span>Checking</span></span></div>
+        <div class="stat-grid">
+          <div class="stat-cell"><span>Authorized servers</span><strong data-live-stat="servers">—</strong></div>
+          <div class="stat-cell"><span>Server memberships</span><strong data-live-stat="memberships">—</strong></div>
+          <div class="stat-cell"><span>Gateway latency</span><strong data-live-stat="latency">—</strong></div>
+          <div class="stat-cell"><span>Process uptime</span><strong data-live-stat="uptime">—</strong></div>
+        </div>
+        <div class="public-panel-foot"><span id="stats-sampled">No live snapshot yet</span><span id="stats-database">Database: unknown</span></div>
+      </article>
+      <article class="public-panel board-promo">
+        <div class="board-promo-top"><span class="feature-icon" aria-hidden="true">↗</span><span class="public-kicker">Public rankings</span></div>
+        <h3>Who's on top?</h3>
+        <p>Explore community activity across messages, voice, streaming and camera time. Only members who choose to publish an alias appear.</p>
+        <div class="metric-pills" aria-label="Available public ranking metrics"><span>Messages</span><span>Voice</span><span>Stream</span><span>Camera</span></div>
+        <a class="btn btn-primary" href="leaderboards.html">Explore leaderboards <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
   </section>
   <section id="features" class="section wrap">
     <div class="section-heading"><div><span class="eyebrow">One bot. More control.</span><h2>Everything your<br class="wide-break"> community needs.</h2></div><p>From high-trust moderation to the small details that make people stay. Build the server you want, without stitching together dozens of bots.</p></div>
@@ -103,11 +128,11 @@
       <details><summary>Can anyone invite Bizzy?<span aria-hidden="true">+</span></summary><p>Bizzy's exclusive edition requires server authorization by its owner, even if you have an installation link. Ask the owner for access.</p></details>
       <details><summary>What is the command prefix?<span aria-hidden="true">+</span></summary><p>This documentation starts with the comma prefix (<code>,</code>). Your server may use a different prefix. Change the prefix field in the command directory to match your server.</p></details>
       <details><summary>How do I configure each system?<span aria-hidden="true">+</span></summary><p>Open the <a href="commands.html#guides">setup guides</a> for step-by-step instructions and the <a href="commands.html#permissions">permission reference</a> for required access. Configuration happens inside Discord.</p></details>
-      <details><summary>Does this site show live bot status?<span aria-hidden="true">+</span></summary><p id="status-explanation">The public website and command directory are static documentation. They do not monitor Discord or Railway in real time.</p><a class="text-link" data-config="statusUrl" hidden>View bot status ↗</a></details>
+      <details><summary>Does this site show live bot status?<span aria-hidden="true">+</span></summary><p id="status-explanation">The live overview shows real bot snapshots when the R15 public API is connected. A disconnected or unavailable API is shown honestly; command documentation works independently.</p><a class="text-link" data-config="statusUrl" hidden>View bot status ↗</a></details>
     </div>
   </section>
 </main>
-<footer class="footer"><div class="wrap footer-inner"><div class="footer-brand"><a class="wordmark" href="index.html"><span class="brand-symbol" aria-hidden="true">B<span>•</span></span><span>bizzy<span class="brand-period">.</span></span></a><p>Built for Discord communities.</p></div><div class="footer-links"><a href="commands.html">Commands</a><a href="commands.html#guides">Setup</a><a href="commands.html#changelog">Changelog</a><a data-config="supportUrl" hidden>Support</a><a data-config="statusUrl" hidden>Status</a><a data-config="termsUrl" hidden>Terms</a><a data-config="privacyUrl" hidden>Privacy</a></div><div class="footer-bottom"><span>© <span id="year">2026</span> Bizzy.</span><span>Not affiliated with Discord.</span></div></div></footer>
+<footer class="footer"><div class="wrap footer-inner"><div class="footer-brand"><a class="wordmark" href="index.html"><span class="brand-symbol" aria-hidden="true">B<span>•</span></span><span>bizzy<span class="brand-period">.</span></span></a><p>Built for Discord communities.</p></div><div class="footer-links"><a href="commands.html">Commands</a><a href="leaderboards.html">Leaderboards</a><a href="commands.html#guides">Setup</a><a href="commands.html#changelog">Changelog</a><a data-config="supportUrl" hidden>Support</a><a data-config="statusUrl" hidden>Status</a><a data-config="termsUrl" hidden>Terms</a><a data-config="privacyUrl" hidden>Privacy</a></div><div class="footer-bottom"><span>© <span id="year">2026</span> Bizzy.</span><span>Not affiliated with Discord.</span></div></div></footer>
 <div id="copy-status" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

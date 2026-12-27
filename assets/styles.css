@@ -18,3 +18,77 @@ body{background:#050505;color:var(--txt)}
 .tag{color:#ddd}
 .small-mark{width:21px;height:21px;padding:0;overflow:hidden;border:1px solid #535353;background:#131313;border-radius:5px;display:inline-block;flex-shrink:0}
 .small-mark .bizzy-logo-image{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1);border-radius:inherit}
+
+/* Bizzy Obsidian Motion: shared, opt-out animation layer. */
+html.bizzy-motion-on { --motion-ease:cubic-bezier(.2,.78,.2,1); }
+.bizzy-motion-control {
+  appearance:none; display:inline-flex; align-items:center; justify-content:center;
+  flex:none; gap:7px; padding:6px 9px; min-height:31px; border:1px solid #3b3b3b;
+  border-radius:7px; color:#bdbdbd; background:#131313; font:600 11px/1.15 ui-sans-serif,system-ui,sans-serif;
+  cursor:pointer; white-space:nowrap; transition:background .2s,border-color .2s,color .2s;
+}
+.bizzy-motion-control:hover {background:#252525;border-color:#777;color:#fff}
+.bizzy-motion-control:focus-visible {outline:2px solid #eee;outline-offset:3px}
+.bizzy-motion-control[hidden] {display:none!important}
+.bizzy-motion-icon {width:11px;height:12px;display:inline-block;flex:none;color:currentColor;position:relative}
+.bizzy-motion-icon:before{content:"";position:absolute;top:1px;left:2px;width:2px;height:10px;border-radius:1px;background:currentColor;box-shadow:5px 0 currentColor}
+html.bizzy-motion-off .bizzy-motion-icon:before{top:1px;left:3px;width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:7px solid currentColor;border-radius:0;background:transparent;box-shadow:none}
+.bizzy-motion-progress {
+  position:fixed;z-index:100;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,#777,#fff);
+  opacity:.83;transform:scaleX(var(--bizzy-progress,0));transform-origin:left center;pointer-events:none;
+  display:none;box-shadow:0 0 8px #fff4;
+}
+html.bizzy-motion-on .bizzy-motion-progress {display:block}
+@keyframes bizzy-arrive {from{opacity:0;translate:0 17px}to{opacity:1;translate:0 0}}
+@keyframes bizzy-subtle-arrive {from{opacity:.55;translate:0 5px}to{opacity:1;translate:0 0}}
+@keyframes bizzy-breathe {0%,100%{opacity:.68;scale:1}50%{opacity:1;scale:1.09}}
+@keyframes bizzy-sheen {0%{background-position:0% 50%}100%{background-position:200% 50%}}
+html.bizzy-motion-off *,html.bizzy-motion-off *::before,html.bizzy-motion-off *::after{
+  animation:none!important;transition:none!important;scroll-behavior:auto!important;
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .bizzy-motion-progress{display:none!important}
+}
+
+/* Docs motion — fast transitions for search, filtering, navigation and dialogs. */
+.head-actions .bizzy-motion-control{min-height:33px}
+html.bizzy-motion-on.bizzy-intro .content > #command-view > .hero{animation:bizzy-arrive .6s var(--motion-ease) both}
+html.bizzy-motion-on.bizzy-intro .search-wrap{animation:bizzy-arrive .58s .09s var(--motion-ease) both}
+html.bizzy-motion-on .hero:before{animation:bizzy-docs-orbit 25s linear infinite}
+@keyframes bizzy-docs-orbit{from{rotate:0deg}to{rotate:360deg}}
+html.bizzy-motion-on .release-dot{animation:bizzy-breathe 3.2s ease-in-out infinite}
+html.bizzy-motion-on .nav-item,html.bizzy-motion-on .filter,html.bizzy-motion-on .icon-button,
+html.bizzy-motion-on .quick-card,html.bizzy-motion-on .outline-button,html.bizzy-motion-on .solid-button,
+html.bizzy-motion-on .search-wrap,html.bizzy-motion-on .cmd-row{
+  transition:background .18s,border-color .18s,color .18s,box-shadow .2s,transform .18s
+}
+html.bizzy-motion-on .quick-card{animation:bizzy-subtle-arrive .3s var(--motion-ease) both}
+html.bizzy-motion-on .quick-card:nth-child(2){animation-delay:.04s}
+html.bizzy-motion-on .quick-card:nth-child(3){animation-delay:.08s}
+html.bizzy-motion-on .quick-card:nth-child(4){animation-delay:.12s}
+html.bizzy-motion-on .cmd-row:nth-child(-n+8){animation:bizzy-subtle-arrive .23s var(--motion-ease) both}
+html.bizzy-motion-on .cmd-row:nth-child(2){animation-delay:.02s}
+html.bizzy-motion-on .cmd-row:nth-child(3){animation-delay:.03s}
+html.bizzy-motion-on .cmd-row:nth-child(4){animation-delay:.04s}
+html.bizzy-motion-on .cmd-row:nth-child(n+5):nth-child(-n+8){animation-delay:.055s}
+html.bizzy-motion-on .cmd-row .command-square,
+html.bizzy-motion-on .quick-arrow{transition:translate .22s var(--motion-ease),background .22s,border-color .22s}
+html.bizzy-motion-on .cmd-row:hover .command-square{translate:2px 0;background:#333;border-color:#626262}
+html.bizzy-motion-on .quick-card:hover .quick-arrow{translate:3px -2px}
+html.bizzy-motion-on .nav-item.selected{box-shadow:inset 2px 0 #d1d1d1}
+html.bizzy-motion-on .info-hero,
+html.bizzy-motion-on .guide-card:nth-child(-n+6),
+html.bizzy-motion-on .permission-card,
+html.bizzy-motion-on .release-card:nth-child(-n+6){animation:bizzy-subtle-arrive .35s var(--motion-ease) both}
+html.bizzy-motion-on dialog[open]{animation:bizzy-modal-in .28s var(--motion-ease) both}
+html.bizzy-motion-on dialog[open]::backdrop{animation:bizzy-backdrop-in .23s ease-out both}
+@keyframes bizzy-modal-in{from{opacity:0;translate:0 12px;scale:.975}to{opacity:1;translate:0 0;scale:1}}
+@keyframes bizzy-backdrop-in{from{opacity:0}to{opacity:1}}
+html.bizzy-motion-on .copy-btn:active,html.bizzy-motion-on .filter:active{transform:scale(.94)}
+html.bizzy-background .hero:before,html.bizzy-background .release-dot{animation-play-state:paused!important}
+@media(max-width:760px){
+  .head-actions .bizzy-motion-control{width:32px;min-width:32px;padding:5px}
+  .head-actions .bizzy-motion-label{display:none}
+  html.bizzy-motion-on .hero:before{animation:none}
+}
