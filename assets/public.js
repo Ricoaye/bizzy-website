@@ -147,7 +147,7 @@
     reduce.addEventListener?.('change',applyMotion);applyMotion();
     if(!api) {
       status('boards-status','away','Not connected');$('boards-detail').textContent='The public API connection has not been configured.';
-      empty('Public boards not connected','The website will show real opt-in rankings once the bot operator connects the R15 API.');$('boards-refresh').disabled=true;$('metric-select').disabled=true;$('period-select').disabled=true;
+      empty('Public boards not connected','The website will show real opt-in rankings once the bot operator connects the public API.');$('boards-refresh').disabled=true;$('metric-select').disabled=true;$('period-select').disabled=true;
     } else {
       select.onchange=scheduleBoards;$('metric-select').onchange=scheduleBoards;$('period-select').onchange=scheduleBoards;$('boards-refresh').onclick=scheduleBoards;
       refreshBoards(true);setInterval(()=>{if(!boardController)refreshBoards(false);},60000);

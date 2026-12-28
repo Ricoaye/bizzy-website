@@ -19,10 +19,10 @@
       ['Private rooms','Permission-based access','Manage'],
       ['Room controls','Lock, limit and transfer','Customize']
     ]},
-    activity: { kicker:'Leaderboard V3', title:'Activity rankings', icon:'↗', route:'leaderboard', command:',leaderboard voice 7d', rows:[
-      ['Voice activity','All time, today, 7d or 30d','Rank'],
-      ['Messages','Personal and server rankings','Rank'],
-      ['Live boards','Refresh every 15 minutes','Setup']
+    activity: { kicker:'Activity R16', title:'Leveling & activity', icon:'↗', route:'levels', command:',levels rank', rows:[
+      ['Voice XP','Eligible time and milestones','Rank'],
+      ['Message XP','Separate XP and cooldown','Rank'],
+      ['Activity boards','Voice and message XP','Top 10']
     ]}
   };
   function element(tag, text, className) {
@@ -92,7 +92,7 @@
     document.querySelectorAll('[data-count]').forEach(el=>{el.textContent=counts[el.dataset.count]??el.textContent;});
   }
   const input=$('command-query'),suggestions=$('suggestions');
-  const starters=[['settings','settings config'],['leaderboard','leaderboard voice 7d'],['trigger','trigger create']];
+  const starters=[['levels','levels rank'],['voicelogs config','voicelogs config'],['leaderboard','leaderboard voice 7d']];
   function suggest(){
     const query=input.value.trim().toLowerCase().replace(/^[+,\-]/,'');
     if(!query&&!catalogue) return;
