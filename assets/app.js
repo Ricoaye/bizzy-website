@@ -117,7 +117,7 @@ function infoHeader(title,subtitle){const header=el('div','info-hero');header.ap
 function renderInfo(){
  const section=$('info-view');section.replaceChildren();
  if(state.view==='guides'){
- $('crumb-label').textContent='Setup guides';section.append(infoHeader('Setup guides','Practical configuration steps from the V8 release. Replace placeholder names and test changes in a staging guild.'));
+ $('crumb-label').textContent='Setup guides';section.append(infoHeader('Setup guides','Practical configuration steps from the V9 release. Replace placeholder names and test changes in a staging guild.'));
  const grid=el('div','guide-grid');for(const g of guides){
  const box=el('article','guide-card'),head=el('div','guide-top');head.append(el('h2','',g.title),el('span','quick-icon',g.icon));box.append(head,el('p','',g.summary));
  const steps=el('ol');g.steps.forEach(x=>steps.append(el('li','',x)));box.append(steps);
@@ -132,7 +132,7 @@ function renderInfo(){
  const fake=el('article','permission-card');fake.append(el('h2','','Virtual staff permissions'),el('p','','Fake Moderator covers selected moderation actions. Fake Administrator V2 adds eligible ban/warning and restricted role assignment actions; Fake Co-Owner covers the eligible command bundle, not owner powers. Legacy Fake Administrator remains separately supported.'),syntax('fakeperm config'),syntax('fakeperm permissions'),syntax('rolelimit config'),el('p','','Delegated assignments need an enabled Role Limits allowlist. Discord hierarchy, protected roles, immunity, whitelist, command restrictions and server policy still apply.'));section.append(fake);
  const note=el('article','permission-card');note.append(el('h2','','How to read access labels'),el('p','','Member/contextual commands can still require room ownership, eligibility or opt-in. Staff labels refer to built-in default gates; owner controls may be narrower. Conditional commands have action-dependent checks. The website is public documentation and never authorizes or executes a Discord action.'));section.append(note);
  }else if(state.view==='changelog'){
- $('crumb-label').textContent='Changelog';section.append(infoHeader('Release history','Notable changes leading to the currently documented V8 release.'));
+ $('crumb-label').textContent='Changelog';section.append(infoHeader('Release history','Notable changes leading to the currently documented V9 release.'));
  for(const r of window.BIZZY_CHANGELOG){const card=el('article','release-card');card.append(el('h2','',r.title),el('p','',r.summary));const ul=el('ul');r.items.forEach(x=>ul.append(el('li','',x)));card.append(ul);section.append(card);}
  }
 }

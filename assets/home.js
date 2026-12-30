@@ -133,7 +133,7 @@
     a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.hidden=false;
   });
   if(configured.inviteUrl||configured.supportUrl) {
-    $('access-notice').textContent='An installation link alone does not authorize your server. Confirm access with the bot owner.';
+    $('access-notice').textContent='Free enrollment must be enabled by the bot operator. If access is restricted, request authorization first.';
   }
   if(configured.statusUrl) $('status-explanation').textContent='The live overview uses the public bot API. You can also open the separate configured status page.';
   $('year').textContent=String(new Date().getFullYear());
