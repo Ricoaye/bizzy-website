@@ -1,0 +1,4 @@
+# R18 prepaid website update
+Merge this cumulative website update into the existing R16-or-newer website repository root. Keep the existing `assets/site-config.js`, public API configuration, branding and CNAME. The Pricing page now presents a one-time 30-day pass rather than an automatically renewing monthly plan.
+
+The new `assets/prepaid-config.js` starts with a blank checkout URL so it cannot accidentally sell a subscription. Optionally set its checkoutUrl to an official HTTPS Discord app store URL after publishing and verifying the consumable SKU. Update displayPrice to match the real price. Do not put credentials into website files. The existing recurring premium-config.js is unused in the R18 pricing page. Public enrollments and payment verification are on Railway, not GitHub Pages. For purchase and claim, use the bot commands. No actual live website is published or changed by this package.
