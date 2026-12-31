@@ -1,0 +1,4 @@
+# Lifetime R19 website update
+Merge the ZIP into your existing website repository root (complete R16 website or newer). Keep your logo, CNAME, site-config.js and public-config.js. The default pricing page describes a one-time lifetime purchase for one server, rather than a recurring or 30-day plan.
+
+Set optional `assets/lifetime-config.js` checkoutUrl to a genuine official HTTPS Discord app store URL after publishing the durable SKU. Leave displayPrice blank to show Lifetime, or enter the actual one-time USD price configured in Discord. Blank checkout links use the command guide. Never put tokens or secrets in publicly hosted files. Older premium-config.js and prepaid-config.js are no longer used by the pricing page. Follow the bot's Lifetime R19 setup; the site itself cannot process or grant a purchase.
