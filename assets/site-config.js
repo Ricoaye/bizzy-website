@@ -4,7 +4,7 @@
 window.BIZZY_SITE_CONFIG = {
   inviteUrl: "",
   supportUrl: "",
-  dashboardUrl: "",
+  dashboardUrl: "https://bizzy-dashboard-production.up.railway.app",
   statusUrl: "",
   termsUrl: "",
   privacyUrl: ""
