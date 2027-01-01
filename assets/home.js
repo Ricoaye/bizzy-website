@@ -17,7 +17,7 @@
     voice: { kicker:'VoiceMaster', title:'Voice workspace', icon:'◉', route:'vcpermit', command:',vcpermit @member', rows:[
       ['Join to Create','Temporary voice rooms','Setup'],
       ['Private rooms','Permission-based access','Manage'],
-      ['Permit member','Invite into locked or hidden rooms','Allow access']
+      ['Permit member','Text command for locked or hidden rooms','Command']
     ]},
     activity: { kicker:'Activity R16', title:'Leveling & activity', icon:'↗', route:'levels', command:',levels rank', rows:[
       ['Voice XP','Eligible time and milestones','Rank'],

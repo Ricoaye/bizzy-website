@@ -21,7 +21,7 @@ website can be installed first; it works with the old public API.
   reference plus four confirmed R20 commands. Actual registered command count
   is separate and shown only when supplied by the API. The optional showcase
   command is in the setup guide, not counted in the R20 base catalog.
-- R20 setup guides, release history, permit preview and management section.
+- R20 setup guides, release history, text-only permit command preview and management section.
 - Existing website brand, premium purchase configuration, leaderboard
   behavior, dashboard URLs, and authentication are unchanged.
 
