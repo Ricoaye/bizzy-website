@@ -2,11 +2,11 @@
 (() => {
 const data=window.BIZZY_CATALOG, guides=window.BIZZY_GUIDES||[], config=window.BIZZY_SITE_CONFIG||{};
 const $=id=>document.getElementById(id);
-const pageSize=15;
-const state={view:'commands',category:'all',query:'',filter:'all',sort:'featured',page:1,prefix:data.meta.prefix||',',modal:null};
+const pageSize=16;
+const state={view:'commands',category:'all',query:'',filter:'all',requirement:'all',plan:'all',sort:'featured',page:1,prefix:data.meta.prefix||',',modal:null};
 const icons={setup:'⚙',security:'⬡',access:'◇',moderation:'⚖',cases:'≡',channels:'#',purge:'▱',roles:'♢',voice:'◉',boosters:'✦',vouch:'✧',activity:'↗',tickets:'▤',automation:'⚡',backup:'▣',economy:'◈',social:'◎',events:'★',expressions:'☺',utility:'⌘',other:'…'};
-const popular=['levels','levels rank','levels board','voicelogs','voicelogs config','help','adminhelp','webboard','performance','trigger','rolerules','poll create','settings','settings config','vcconfig','boostroles','boosterstyle','antinuke','antiraid','fakeperm','rolelimit','godmanager','snipeconfig','userinfo','membercount','mvc','ticketcategory','vouchconfig','role','stripstaff','jail','unjail'];
-const quick=[['levels','↗','Leveling','levels config'],['voicelogs','≡','Voice Logs V4','voicelogs config'],['settings','⚙','Server settings','settings config'],['vcconfig','◉','VoiceMaster','vcconfig']];
+const popular=['vcpermit','vouchqueue','commandcontrol','diagnosetarget','taskmanager','levels','levels rank','levels board','voicelogs','voicelogs config','help','adminhelp','webboard','performance','trigger','rolerules','poll create','settings','settings config','vcconfig','boostroles','boosterstyle','antinuke','antiraid','fakeperm','rolelimit','godmanager','snipeconfig','userinfo','membercount','mvc','ticketcategory','vouchconfig','role','stripstaff','jail','unjail'];
+const quick=[['vcpermit','◉','VoiceMaster permit','vcpermit @member'],['vouchqueue','◇','Vouch queue','vouchqueue status'],['commandcontrol','⌘','Command control','commandcontrol status'],['diagnosetarget','↗','Diagnostics','diagnosetarget @staff @target ban']];
 const byName=new Map(data.commands.map(c=>[c.name,c]));
 const catBy=new Map(data.categories.map(c=>[c.id,c]));
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;};
@@ -27,7 +27,7 @@ function tag(c){return el('span','tag '+c.accessKind,c.access);}
 function setHash(value){if(location.hash!=='#'+value)history.pushState(null,'','#'+value);}
 function closeNav(){$('sidebar').classList.remove('open');$('mobile-overlay').hidden=true;$('menu-toggle').setAttribute('aria-expanded','false');}
 function openNav(){$('sidebar').classList.add('open');$('mobile-overlay').hidden=false;$('menu-toggle').setAttribute('aria-expanded','true');}
-function resetList(){state.query='';$('search').value='';state.filter='all';state.page=1;}
+function resetList(){state.query='';$('search').value='';state.filter='all';state.requirement='all';state.plan='all';$('requirement').value='all';$('plan-filter').value='all';state.page=1;}
 function switchView(v,category='all',hash=true,preserve=false){
  state.view=v;state.category=category;if(!preserve)resetList();
  if(hash)setHash(v==='commands'?(category==='all'?'commands':'category/'+category):v);
@@ -49,8 +49,10 @@ function matching(){
  const words=query.replace(/^[+,-]/,'').split(/\s+/).filter(Boolean);
  let list=data.commands.filter(c=>{
  if(state.category!=='all'&&state.category!==c.category)return false;
+ if(state.requirement!=='all'&&state.requirement!==c.access)return false;
+ if(state.plan==='related'&&!c.planKind||state.plan==='limits'&&c.planKind!=='limits')return false;
  if(state.filter==='mixed'? !['mixed','context'].includes(c.accessKind):state.filter!=='all'&&c.accessKind!==state.filter)return false;
- const hay=[c.name,c.description,c.usage,c.access,catBy.get(c.category)?.name,...c.aliases,...c.examples.map(x=>x.command+' '+x.description)].join(' ').toLowerCase();
+ const hay=[c.name,c.description,c.usage,c.access,c.planNote||'',catBy.get(c.category)?.name,...c.aliases,...c.examples.map(x=>x.command+' '+x.description)].join(' ').toLowerCase();
  return words.every(w=>hay.includes(w));
  });
  const rank=c=>{const p=popular.indexOf(c.name);return p<0?10000:p;};
@@ -71,7 +73,7 @@ function renderCommands(){
  $('page-subtitle').textContent=c?.description||'Find a command, check its requirements, and copy the syntax straight into Discord.';
  $('crumb-label').textContent=c?.name||'Commands';
  $('route-count').textContent=data.commands.length;$('root-count').textContent=data.meta.documentedRootCount;$('categories-count').textContent=data.categories.length;
- $('quick-start').hidden=!!state.query||state.category!=='all'||state.filter!=='all';
+ $('quick-start').hidden=!!state.query||state.category!=='all'||state.filter!=='all'||state.requirement!=='all'||state.plan!=='all';
  $('clear-search').hidden=!state.query;
  renderQuick();
  const list=matching(),pages=Math.max(1,Math.ceil(list.length/pageSize));state.page=Math.max(1,Math.min(state.page,pages));
@@ -81,9 +83,19 @@ function renderCommands(){
  document.querySelectorAll('[data-filter]').forEach(b=>{b.classList.toggle('active',b.dataset.filter===state.filter);b.setAttribute('aria-pressed',String(b.dataset.filter===state.filter));});
  $('command-list').replaceChildren();
  for(const item of list.slice(from,from+pageSize)){
-  const row=el('div','cmd-row'),main=el('button','cmd-main');main.type='button';main.setAttribute('aria-label','View '+prefix(item.name)+' details');
-  const info=el('div','command-info');info.append(el('span','command-name',prefix(item.name)));const subtitle=item.description|| (item.usage!==item.name?prefix(item.usage):catBy.get(item.category)?.name);if(subtitle)info.append(el('span','cmd-desc',subtitle));
-  main.append(el('span','command-square',icons[item.category]||'⌘'),info);main.onclick=()=>showCommand(item.name);row.append(main,tag(item),copyButton(prefix(item.usage),'Copy '+prefix(item.name)+' syntax'));
+  const row=el('article','cmd-card');
+  const heading=el('div','cmd-card-head'),title=el('div','cmd-card-name'),icon=el('span','command-square',icons[item.category]||'⌘');
+  icon.setAttribute('aria-hidden','true');
+  const name=el('div','');name.append(el('strong','command-name',prefix(item.name)));
+  if(item.aliases.length)name.append(el('span','cmd-alias-count',item.aliases.length+' '+(item.aliases.length===1?'alias':'aliases')));
+  title.append(icon,name);
+  const copyControl=el('button','cmd-card-copy','Copy');copyControl.type='button';copyControl.setAttribute('aria-label','Copy '+prefix(item.name)+' syntax');copyControl.onclick=()=>copy(prefix(item.usage));
+  heading.append(title,copyControl);
+  const subtitle=item.description|| (item.usage!==item.name?prefix(item.usage):catBy.get(item.category)?.name)||'See command details.';
+  const meta=el('div','cmd-card-meta');meta.append(el('span','cmd-card-category',catBy.get(item.category)?.name||'Commands'),tag(item));
+  if(item.planKind)meta.append(el('span','cmd-plan',item.planKind==='limits'?'Plan limits':'Plans'));
+  const details=el('button','cmd-card-details','Details →');details.type='button';details.setAttribute('aria-label','View '+prefix(item.name)+' details');details.onclick=()=>showCommand(item.name);
+  meta.append(details);row.append(heading,el('p','cmd-card-description',subtitle),meta);
   $('command-list').append(row);
  }
  $('empty').hidden=list.length>0;$('command-list').hidden=!list.length;$('pagination').hidden=pages===1||!list.length;
@@ -101,6 +113,8 @@ function showCommand(name,{route=true}={}){
  body.append(el('h3','','Syntax'),syntax(c.usage));
  if(c.aliases.length){body.append(el('h3','','Aliases'));const r=el('div','alias-row');c.aliases.forEach(a=>r.append(el('code','',prefix(a))));body.append(r);}
  body.append(el('h3','','Access requirements'),el('p','permission-note',c.note));
+ if(c.planNote)body.append(el('h3','','Plan information'),el('p','permission-note',c.planNote));
+ if(c.cooldown)body.append(el('h3','','Cooldown'),el('p','permission-note',c.cooldown));
  if(c.examples.length){body.append(el('h3','','Examples & usage'));for(const ex of c.examples){const r=el('div','example-card');r.append(syntax(ex.command));if(ex.description)r.append(el('p','',ex.description));body.append(r);}}
  const related=data.commands.filter(x=>x.root===c.root&&x.name!==c.name).slice(0,14);
  if(related.length){body.append(el('h3','','Related routes'));const r=el('div','related-row');for(const x of related){const b=el('button','outline-button',prefix(x.name));b.onclick=()=>{showCommand(x.name);$('command-modal').scrollTop=0;};r.append(b);}body.append(r);}
@@ -146,6 +160,9 @@ function processHash(){
  else switchView('commands','all',false,true);
 }
 populateNav();$('all-count').textContent=data.commands.length;
+for(const value of [...new Set(data.commands.map(c=>c.access))].sort())$('requirement').append(new Option(value,value));
+$('requirement').onchange=e=>{state.requirement=e.target.value;state.page=1;renderCommands();};
+$('plan-filter').onchange=e=>{state.plan=e.target.value;state.page=1;renderCommands();};
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();switchView(b.dataset.view);}));
 $('search').addEventListener('input',e=>{state.query=e.target.value;state.page=1;renderCommands();});
 $('clear-search').onclick=()=>{state.query='';$('search').value='';state.page=1;renderCommands();$('search').focus();};

@@ -27,6 +27,82 @@
       return await r.json();
     } finally { clearTimeout(timer); }
   }
+  // Showcase is optional in older APIs. Never substitute fake communities.
+  const showcase=$('showcase-window'), track=$('showcase-track'), motion=$('showcase-motion');
+  const showcaseMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+  let showcasePaused=false, showcaseSignature=null;
+  const safeIcon=value=>{
+    if(typeof value!=='string'||value.length>200)return null;
+    try {
+      const u=new URL(value);
+      if(u.origin!=='https://cdn.discordapp.com'||u.username||u.password||u.hash||
+         !/^\/icons\/\d{17,20}\/(?:a_)?[0-9a-f]{32}\.webp$/.test(u.pathname)||
+         (u.search!==''&&u.search!=='?size=128'))return null;
+      return u.href;
+    }catch(_){return null;}
+  };
+  function updateShowcaseMotion(){
+    if(!showcase||showcase.hidden)return;
+    const group=track.firstElementChild;
+    if(!group)return;
+    const overflow=group.scrollWidth>showcase.clientWidth+8;
+    const canMove=overflow&&!showcaseMotion.matches&&document.documentElement.classList.contains('bizzy-motion-on');
+    motion.hidden=!canMove;
+    motion.textContent=showcasePaused?'Resume scroll':'Pause scroll';
+    motion.setAttribute('aria-pressed',String(showcasePaused));
+    const scrolling=canMove&&!showcasePaused&&!document.hidden;
+    if(scrolling&&showcase.dataset.scrolling!=='true')showcase.scrollLeft=0;
+    showcase.dataset.scrolling=String(scrolling);
+    track.style.setProperty('--showcase-duration',Math.max(25,group.scrollWidth/34)+'s');
+  }
+  function showcaseClear(message,detail){
+    if(!showcase)return;
+    showcaseSignature=null;track.replaceChildren();showcase.hidden=true;motion.hidden=true;
+    showcase.dataset.scrolling='false';$('showcase-empty').hidden=false;
+    $('showcase-status').textContent=message;$('showcase-empty').querySelector('p').textContent=detail;
+  }
+  function showcaseCard(entry){
+    const card=create('li','showcase-card'),url=safeIcon(entry.icon_url);
+    const fallback=create('span','server-icon',Array.from(entry.label.trim())[0]?.toUpperCase()||'B');
+    fallback.setAttribute('aria-hidden','true');
+    if(url){
+      const img=create('img','server-icon');img.src=url;img.alt='';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';
+      img.onerror=()=>img.replaceWith(fallback);
+      card.append(img);
+    }else card.append(fallback);
+    const info=create('div','server-info'),name=create('strong','',entry.label);
+    name.title=entry.label;
+    info.append(name,create('span','',integer(entry.members)?fmt.format(entry.members)+' members':'Member count unavailable'));
+    card.append(info);
+    if(entry.premium){const badge=create('span','server-premium','◇');badge.setAttribute('aria-label','Premium community');badge.title='Premium community';card.append(badge);}
+    return card;
+  }
+  function renderShowcase(rows){
+    if(!showcase)return;
+    if(rows===undefined||rows===null){
+      showcaseClear('Showcase not connected','Install the optional R20 Web Showcase API add-on to publish opted-in communities. Existing live stats work independently.');return;
+    }
+    if(!Array.isArray(rows)||rows.length>40||!rows.every(r=>r&&typeof r.label==='string'&&r.label.trim()&&Array.from(r.label).length<=48&&
+       (r.members===null||integer(r.members))&&typeof r.premium==='boolean'&&(r.icon_url===null||safeIcon(r.icon_url)))){
+      showcaseClear('Showcase unavailable','The API did not return a valid public community snapshot.');return;
+    }
+    if(!rows.length){showcaseClear('No public communities yet','Server owners can choose to publish their community in Discord.');return;}
+    $('showcase-status').textContent=fmt.format(rows.length)+' opted-in '+(rows.length===1?'community':'communities')+' · refreshed with live stats';
+    const signature=JSON.stringify(rows.map(r=>[r.label,r.members,r.premium,r.icon_url]));
+    if(signature!==showcaseSignature){
+      const group=create('ul','showcase-group');rows.forEach(r=>group.append(showcaseCard(r)));
+      const clone=create('ul','showcase-group showcase-clone');clone.setAttribute('aria-hidden','true');rows.forEach(r=>clone.append(showcaseCard(r)));
+      track.replaceChildren(group,clone);showcaseSignature=signature;showcase.scrollLeft=0;
+    }
+    $('showcase-empty').hidden=true;showcase.hidden=false;requestAnimationFrame(updateShowcaseMotion);
+  }
+  if(showcase){
+    motion.onclick=()=>{showcasePaused=!showcasePaused;updateShowcaseMotion();};
+    window.addEventListener('resize',updateShowcaseMotion,{passive:true});
+    showcaseMotion.addEventListener?.('change',updateShowcaseMotion);
+    new MutationObserver(updateShowcaseMotion).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+    showcase.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){showcasePaused=true;updateShowcaseMotion();}});
+  }
   // The public website never uses tokens or persistent storage for live data.
   let statController=null, lastSample=null;
   function clearStats(state, label, detail) {
@@ -35,6 +111,7 @@
     $('stats-sampled').textContent='No live snapshot';
     $('stats-database').textContent='Database: unknown';
     $('stats-detail').textContent=detail;status('stats-status',state,label);
+    showcaseClear('Showcase '+label.toLowerCase(),'Public communities appear only with a fresh eligible API snapshot.');
   }
   function uptime(seconds) {
     const days=Math.floor(seconds/86400), hrs=Math.floor(seconds%86400/3600), mins=Math.floor(seconds%3600/60);
@@ -47,11 +124,12 @@
       const d=await request('/api/v1/stats',c), sampled=stamp(d?.sampled_at);
       if(!d || d.status!=='online'||d.database!=='reachable'||sampled===null||!integer(d.servers)||!integer(d.memberships)||!integer(d.uptime_seconds)||!(d.latency_ms===null||integer(d.latency_ms)))throw Error('Invalid or stale snapshot');
       if(c.signal.aborted||document.hidden)return;
-      const values={servers:fmt.format(d.servers),memberships:fmt.format(d.memberships),latency:d.latency_ms===null?'—':fmt.format(d.latency_ms)+' ms',uptime:uptime(d.uptime_seconds)};
+      const values={servers:fmt.format(d.servers),memberships:fmt.format(d.memberships),latency:d.latency_ms===null?'—':fmt.format(d.latency_ms)+' ms',commands:integer(d.commands)?fmt.format(d.commands):'—',uptime:uptime(d.uptime_seconds)};
       document.querySelectorAll('[data-live-stat]').forEach(e=>{const v=values[e.dataset.liveStat];if(e.textContent!==v){e.textContent=v;e.setAttribute('data-fresh','');}});
       lastSample=sampled;status('stats-status','live','Online');
       $('stats-detail').textContent='Connected to the bot · memberships are summed, not unique people.';
       $('stats-sampled').textContent='Sampled '+timestamp(sampled);$('stats-database').textContent='Database: reachable';
+      renderShowcase(d.showcase);
     } catch (_) {
       if(!document.hidden && statController===c)clearStats('away','Unavailable','The bot API has not returned a fresh snapshot. Retrying automatically.');
     } finally { if(statController===c)statController=null; }
@@ -155,6 +233,7 @@
     }
   }
   document.addEventListener('visibilitychange',()=>{
+    updateShowcaseMotion();
     if(document.hidden){statController?.abort();statController=null;boardController?.abort();boardController=null;++generation;clearTimeout(boardTimer);}
     else {if(stats&&api){clearStats('loading','Checking','Refreshing the public snapshot.');refreshStats();}if(boardPage&&api)refreshBoards(true);}
   });

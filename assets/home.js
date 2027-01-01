@@ -14,10 +14,10 @@
       ['Anti-Raid','Join protection and alerts','Configure'],
       ['Invite filter','Scoped exceptions and logs','Configure']
     ]},
-    voice: { kicker:'VoiceMaster', title:'Voice workspace', icon:'◉', route:'vcconfig', command:',vcconfig', rows:[
+    voice: { kicker:'VoiceMaster', title:'Voice workspace', icon:'◉', route:'vcpermit', command:',vcpermit @member', rows:[
       ['Join to Create','Temporary voice rooms','Setup'],
       ['Private rooms','Permission-based access','Manage'],
-      ['Room controls','Lock, limit and transfer','Customize']
+      ['Permit member','Invite into locked or hidden rooms','Allow access']
     ]},
     activity: { kicker:'Activity R16', title:'Leveling & activity', icon:'↗', route:'levels', command:',levels rank', rows:[
       ['Voice XP','Eligible time and milestones','Rank'],

@@ -4,16 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="Bizzy V9 R19 command reference, setup guides and permission information.">
+<meta name="description" content="Bizzy V9 R20 command reference, setup guides and permission information.">
 <title>Bizzy Docs — Command Directory</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/styles.css">
-<script defer src="assets/catalog.js?v=r19"></script>
-<script defer src="assets/guides.js?v=r19"></script>
+<link rel="stylesheet" href="assets/r20.css?v=r20">
+<script defer src="assets/catalog.js?v=r20"></script>
+<script defer src="assets/guides.js?v=r20"></script>
 <script defer src="assets/site-config.js"></script>
-<script defer src="assets/app.js?v=r19"></script>
+<script defer src="assets/app.js?v=r20"></script>
 </head>
-<body>
+<body class="directory-r20">
 <a class="skip" href="#main">Skip to commands</a>
 <div class="shell">
   <aside class="sidebar" id="sidebar">
@@ -32,7 +33,7 @@
       <div class="nav-section categories-label">Command categories</div>
       <nav aria-label="Command categories" id="category-nav"></nav>
     </div>
-    <div class="sidebar-foot"><span class="release-dot"></span><span>V9 · Lifetime R19<small>Command reference</small></span></div>
+    <div class="sidebar-foot"><span class="release-dot"></span><span>V9 · Management R20<small>Command reference</small></span></div>
   </aside>
   <button class="mobile-overlay" id="mobile-overlay" aria-label="Close navigation" hidden></button>
   <main id="main" tabindex="-1">
@@ -44,7 +45,7 @@
     <div class="content">
       <section id="command-view">
         <div class="hero">
-          <div class="hero-breadcrumb"><span class="small-mark">B.</span> BIZZY / V9 R19</div>
+          <div class="hero-breadcrumb"><span class="small-mark">B.</span> BIZZY / V9 R20</div>
           <div class="hero-text"><h1 id="page-title">Command directory</h1><p id="page-subtitle">Find a command, check its requirements, and copy the syntax straight into Discord.</p></div>
           <div class="stats"><div><strong id="route-count">—</strong><span>Command routes</span></div><div><strong id="root-count">—</strong><span>Root commands</span></div><div><strong id="categories-count">—</strong><span>Categories</span></div></div>
         </div>
@@ -54,13 +55,13 @@
           <div class="quick-grid" id="quick-grid"></div>
         </section>
         <div class="section-heading list-heading"><div><h2 id="results-title">All commands</h2><p id="results-meta" aria-live="polite"></p></div><label class="prefix-control"><span>Prefix</span><input id="prefix" value="," maxlength="8" aria-label="Command prefix" autocomplete="off" spellcheck="false"></label></div>
-        <div class="filter-bar"><div class="filters" role="group" aria-label="Filter by access"><button data-filter="all" class="filter active" aria-pressed="true">All</button><button data-filter="member" class="filter" aria-pressed="false">Member</button><button data-filter="staff" class="filter" aria-pressed="false">Staff</button><button data-filter="owner" class="filter" aria-pressed="false">Owner</button><button data-filter="mixed" class="filter" aria-pressed="false">Conditional</button></div><label class="sort-label">Sort <select id="sort"><option value="featured">Featured</option><option value="az">A–Z</option><option value="za">Z–A</option></select></label></div>
+        <div class="filter-bar"><div class="filters" role="group" aria-label="Filter by access"><button data-filter="all" class="filter active" aria-pressed="true">All</button><button data-filter="member" class="filter" aria-pressed="false">Member</button><button data-filter="staff" class="filter" aria-pressed="false">Staff</button><button data-filter="owner" class="filter" aria-pressed="false">Owner</button><button data-filter="mixed" class="filter" aria-pressed="false">Conditional</button></div><div class="directory-selects"><label class="sort-label">Requirement <select id="requirement"><option value="all">All requirements</option></select></label><label class="sort-label">Plan <select id="plan-filter"><option value="all">All commands</option><option value="related">Plan-related</option><option value="limits">Plan-dependent limits</option></select></label><label class="sort-label">Sort <select id="sort"><option value="featured">Featured</option><option value="az">A–Z</option><option value="za">Z–A</option></select></label></div></div>
         <div id="command-list" class="command-list"></div>
         <div id="empty" class="empty" hidden><h3>No matching commands</h3><p>Try another keyword or clear the category and permission filters.</p><button id="reset-filters" class="solid-button">Reset filters</button></div>
         <div class="pagination" id="pagination"><button class="outline-button" id="prev-page">← Previous</button><span id="page-info"></span><button class="outline-button" id="next-page">Next →</button></div>
       </section>
       <section id="info-view" hidden></section>
-      <footer><span class="footer-brand">BIZZY<span> / DOCS</span></span><span>Reference for V9 Lifetime R19 · Not a live bot dashboard</span></footer>
+      <footer><span class="footer-brand">BIZZY<span> / DOCS</span></span><span>Reference for V9 Management R20 · Documentation, not an authorization check</span></footer>
     </div>
   </main>
 </div>
