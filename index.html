@@ -8,11 +8,13 @@
 <title>Bizzy — Built for your community</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/home.css">
-<script defer src="assets/catalog.js?v=r20"></script>
+<script defer src="assets/catalog.js?v=r222"></script>
 <script defer src="assets/site-config.js"></script>
-<script defer src="assets/home.js?v=r20"></script>
+<script defer src="assets/home.js?v=r222"></script>
 <link rel="stylesheet" href="assets/public.css">
 <link rel="stylesheet" href="assets/r20.css?v=r20">
+<link rel="stylesheet" href="assets/community-r222.css?v=r222">
+<script defer src="assets/community-r222.js?v=r222"></script>
 <script defer src="assets/public-config.js?v=r20"></script>
 <script defer src="assets/public.js?v=r20"></script>
 </head>
@@ -31,7 +33,7 @@
 <main id="main">
   <section class="hero wrap">
     <div class="hero-copy">
-      <a class="release" href="commands.html#changelog"><span class="release-mark"></span> V9 R20 <span class="muted-text">·</span> Management <span class="arrow">↗</span></a>
+      <a class="release" href="commands.html#changelog"><span class="release-mark"></span> V9 R22.2 <span class="muted-text">·</span> Games &amp; Community <span class="arrow">↗</span></a>
       <h1>Make your server <em>unforgettable.</em></h1>
       <p class="hero-description">Security, moderation, voice rooms, activity rewards and powerful community tools. One Discord bot with Free and Premium plans, built to keep your server running your way.</p>
       <div class="hero-actions">
@@ -44,11 +46,12 @@
       <div class="orbit orbit-one" aria-hidden="true"></div><div class="orbit orbit-two" aria-hidden="true"></div>
       <div class="chrome-mark" aria-hidden="true">B<span>.</span></div>
       <div class="preview">
-        <div class="preview-top"><div class="preview-ident"><span class="mini-brand">B.</span><div><strong>Bizzy Studio</strong><span>Interactive preview</span></div></div><span class="preview-version">R20</span></div>
+        <div class="preview-top"><div class="preview-ident"><span class="mini-brand">B.</span><div><strong>Bizzy Studio</strong><span>Interactive preview</span></div></div><span class="preview-version">R22.2</span></div>
         <div class="preview-tabs" role="tablist" aria-label="Feature preview">
           <button role="tab" id="tab-security" data-preview="security" aria-controls="preview-content" aria-selected="true">Security</button>
           <button role="tab" id="tab-voice" data-preview="voice" aria-controls="preview-content" aria-selected="false" tabindex="-1">Voice</button>
           <button role="tab" id="tab-activity" data-preview="activity" aria-controls="preview-content" aria-selected="false" tabindex="-1">Activity</button>
+          <button role="tab" id="tab-community" data-preview="community" aria-controls="preview-content" aria-selected="false" tabindex="-1">Community</button>
         </div>
         <div id="preview-content" role="tabpanel" aria-labelledby="tab-security">
           <div class="preview-title"><div><span class="preview-kicker">Protection</span><h2>Security suite</h2></div><span class="feature-icon" aria-hidden="true">⬡</span></div>
@@ -81,7 +84,42 @@
   </section>
   <section class="wrap network-secondary" aria-label="Public activity and release">
     <article><div><h3>Public rankings</h3><p>Explore messages, voice, streaming and camera activity from consenting members.</p></div><a href="leaderboards.html" class="btn btn-secondary">Leaderboards →</a></article>
-    <article><div><h3>New in R20</h3><p>VoiceMaster Permit, command controls, permission diagnostics and vouch capacity queues.</p></div><a href="commands.html#changelog" class="btn btn-secondary">Release notes →</a></article>
+    <article><div><h3>New in R22.2</h3><p>Standalone giveaway cards, winner details and twelve arcade games.</p></div><a href="#community" class="btn btn-secondary">See what’s new →</a></article>
+  </section>
+  <section id="community" class="section wrap r22-community" aria-labelledby="community-title">
+    <div class="section-heading"><div><h2 id="community-title">Bring your community to life.</h2></div><p>Host giveaways with clear entry requirements, or start a game night directly in Discord.</p></div>
+    <div class="r22-community-grid">
+      <article class="r22-community-card r22-giveaway-card">
+        <div class="r22-card-heading"><div><h3>Giveaway Studio</h3><p>Create, manage, and draw a giveaway from one staff panel.</p></div><span class="r22-card-icon" aria-hidden="true">✦</span></div>
+        <div class="r22-preview-shell">
+          <div class="r22-preview-header"><span>Example giveaway</span><div class="r22-state-selector" role="group" aria-label="Giveaway preview state"><button type="button" data-r22-state="open" aria-pressed="true">Open</button><button type="button" data-r22-state="ended" aria-pressed="false">Ended</button></div></div>
+          <img id="r22-giveaway-image" src="assets/giveaway-r222-open.webp" width="800" height="439" loading="lazy" alt="Example open $25 Bizzy giveaway card with one winner slot, host and voice requirement.">
+          <div class="r22-preview-meta" aria-live="polite"><span id="r22-giveaway-info">Open · 1 winner · Voice required</span><span id="r22-giveaway-controls">Enter · Entries · Leave</span></div>
+        </div>
+        <ul class="r22-feature-list"><li>Role, booster, voice and activity requirements</li><li>Recorded winner, eligibility and bonus-entry totals</li><li>Persistent controls and private staff history</li></ul>
+        <div class="r22-card-footer"><code>,giveaway panel</code><button type="button" class="r22-copy" data-copy=",giveaway panel">Copy</button><a href="commands.html#command/giveaway%20panel">Command details →</a></div>
+      </article>
+      <article class="r22-community-card r22-arcade-card">
+        <div class="r22-card-heading"><div><h3>Arcade Studio</h3><p>Pick a game, open a lobby, and let members compete.</p></div><span class="r22-card-icon" aria-hidden="true">⌘</span></div>
+        <div class="r22-game-grid" role="group" aria-label="Choose a game to learn more">
+            <button type="button" class="r22-game-option" data-r22-game="wordrush" aria-pressed="true">Word Rush</button>
+            <button type="button" class="r22-game-option" data-r22-game="wordchain" aria-pressed="false">Word Chain</button>
+            <button type="button" class="r22-game-option" data-r22-game="typerace" aria-pressed="false">Type Race</button>
+            <button type="button" class="r22-game-option" data-r22-game="hangman" aria-pressed="false">Hangman</button>
+            <button type="button" class="r22-game-option" data-r22-game="tictactoe" aria-pressed="false">Tic-Tac-Toe</button>
+            <button type="button" class="r22-game-option" data-r22-game="memory" aria-pressed="false">Memory</button>
+            <button type="button" class="r22-game-option" data-r22-game="numberguess" aria-pressed="false">Number Guess</button>
+            <button type="button" class="r22-game-option" data-r22-game="trivia" aria-pressed="false">Trivia Battle</button>
+            <button type="button" class="r22-game-option" data-r22-game="scramble" aria-pressed="false">Scramble</button>
+            <button type="button" class="r22-game-option" data-r22-game="mathrace" aria-pressed="false">Math Race</button>
+            <button type="button" class="r22-game-option" data-r22-game="rps" aria-pressed="false">Rock Paper Scissors</button>
+            <button type="button" class="r22-game-option" data-r22-game="duel" aria-pressed="false">Duel</button>
+        </div>
+        <div class="r22-game-detail" aria-live="polite"><h4 id="r22-game-title">Word Rush</h4><p id="r22-game-description">Find a valid dictionary word containing the letter fragment. Everyone has three lives.</p><div class="r22-game-command"><code id="r22-game-command">,wordrush normal</code><button type="button" id="r22-game-copy" class="r22-copy" data-copy=",wordrush normal">Copy</button><a id="r22-game-link" href="commands.html#command/wordrush">Details →</a></div></div>
+        <ul class="r22-feature-list"><li>Multiplayer lobbies and personal game stats</li><li>Easy, normal and hard modes for supported games</li><li>Up to 25 Bizzy Credits per day for qualifying wins</li></ul>
+        <div class="r22-card-footer"><code>,games</code><button type="button" class="r22-copy" data-copy=",games">Copy</button><a href="commands.html#command/games">Arcade details →</a></div>
+      </article>
+    </div>
   </section>
   <section id="activity-r16" class="section wrap" aria-labelledby="activity-title">
     <div class="section-heading"><div><span class="eyebrow">Activity R16</span><h2 id="activity-title">Reward activity. Keep voice in view.</h2></div><p>Two optional upgrades for your Discord server. Existing activity history and public rankings stay intact.</p></div>
@@ -94,7 +132,7 @@
     <div class="section-heading"><div><span class="eyebrow">One bot. More control.</span><h2>Everything your<br class="wide-break"> community needs.</h2></div><p>From high-trust moderation to the small details that make people stay. Build the server you want, without stitching together dozens of bots.</p></div>
     <div class="feature-grid">
       <article class="feature-card feature-large"><div class="card-top"><span class="feature-icon" aria-hidden="true">⬡</span><span class="feature-tag">Security</span></div><h3>Protect what you built.</h3><p>Anti-Nuke, Anti-Raid, invite filtering, protected roles and scoped whitelists.</p><div class="feature-detail"><span><i></i> Anti-Nuke administrators</span><span><i></i> Invite protection</span><span><i></i> Incident and audit logs</span></div><a href="commands.html#category/security" class="card-link">Security commands <span>↗</span></a></article>
-      <article class="feature-card feature-large"><div class="card-top"><span class="feature-icon" aria-hidden="true">◉</span><span class="feature-tag">VoiceMaster</span></div><h3>Make voice your own.</h3><p>Join-to-create rooms, private calls, ownership controls, command-based member permits and a dedicated VoiceMaster setup.</p><div class="voice-sample" aria-hidden="true"><span class="voice-symbol">◉</span><div><strong>Temporary room</strong><span>Lock · Permit · Limit</span></div><span class="voice-bar"></span><span class="voice-bar short"></span><span class="voice-bar tall"></span><span class="voice-bar short"></span></div><a href="commands.html#category/voice" class="card-link">Voice commands <span>↗</span></a></article>
+      <article class="feature-card feature-large"><div class="card-top"><span class="feature-icon" aria-hidden="true">◉</span><span class="feature-tag">VoiceMaster</span></div><h3>Make voice your own.</h3><p>Join-to-create rooms, private calls, ownership controls, one-click member permits and a dedicated VoiceMaster setup.</p><div class="voice-sample" aria-hidden="true"><span class="voice-symbol">◉</span><div><strong>Temporary room</strong><span>Lock · Permit · Limit</span></div><span class="voice-bar"></span><span class="voice-bar short"></span><span class="voice-bar tall"></span><span class="voice-bar short"></span></div><a href="commands.html#category/voice" class="card-link">Voice commands <span>↗</span></a></article>
       <article class="feature-card"><div class="card-top"><span class="feature-icon" aria-hidden="true">⚖︎</span><span class="feature-tag">Moderation</span></div><h3>Keep things in order.</h3><p>Jail workflows, role-based mutes, private voice-event logs and permission-aware moderation.</p><a href="commands.html#category/moderation" class="card-link">Moderation commands <span>↗</span></a></article>
       <article class="feature-card"><div class="card-top"><span class="feature-icon" aria-hidden="true">◇</span><span class="feature-tag">Rewards</span></div><h3>Make loyalty count.</h3><p>Personal booster roles, vanity status rewards and private-party vouches.</p><a href="commands.html#category/boosters" class="card-link">Reward commands <span>↗</span></a></article>
       <article class="feature-card"><div class="card-top"><span class="feature-icon" aria-hidden="true">↗</span><span class="feature-tag">Activity</span></div><h3>See who's active.</h3><p>Independent voice and message XP, six activity metrics and live activity boards refreshed every 15 minutes.</p><a href="commands.html#category/activity" class="card-link">Activity commands <span>↗</span></a></article>

@@ -17,12 +17,17 @@
     voice: { kicker:'VoiceMaster', title:'Voice workspace', icon:'◉', route:'vcpermit', command:',vcpermit @member', rows:[
       ['Join to Create','Temporary voice rooms','Setup'],
       ['Private rooms','Permission-based access','Manage'],
-      ['Permit member','Text command for locked or hidden rooms','Command']
+      ['Permit member','Invite into locked or hidden rooms','Allow access']
     ]},
-    activity: { kicker:'Activity R16', title:'Leveling & activity', icon:'↗', route:'levels', command:',levels rank', rows:[
+    activity: { kicker:'Activity R21.1', title:'Leveling & activity', icon:'↗', route:'levels', command:',levels rank', rows:[
       ['Voice XP','Eligible time and milestones','Rank'],
       ['Message XP','Separate XP and cooldown','Rank'],
-      ['Activity boards','Voice and message XP','Top 10']
+      ['Activity boards','Voice, camera, stream and messages','Top 15']
+    ]},
+    community: { kicker:'Games & Community R22.2', title:'Community studio', icon:'✦', route:'giveaway panel', command:',giveaway panel', rows:[
+      ['Giveaway Studio','Timed prizes and entry requirements','Manage'],
+      ['Arcade Studio','12 games and multiplayer lobbies','Play'],
+      ['Game rankings','Server-local wins and streaks','Stats']
     ]}
   };
   function element(tag, text, className) {
