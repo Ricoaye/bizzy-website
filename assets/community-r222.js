@@ -4,8 +4,8 @@
   if(!root)return;
   const $=id=>document.getElementById(id);
   const states={
-    open:{image:'assets/giveaway-r222-open.webp',alt:'Example open $25 Bizzy giveaway card with one winner slot, host and voice requirement.',info:'Open · 1 winner · Voice required',controls:'Enter · Entries · Leave'},
-    ended:{image:'assets/giveaway-r222-ended.webp',alt:'Example completed $25 Bizzy giveaway card showing the selected winner and host.',info:'Ended · Example winner: Nova',controls:'Winners · Details'}
+    open:{image:'assets/giveaway-r222-open.webp?v=names2',alt:'Example open $25 Bizzy giveaway card with one winner slot, host Bizzy and voice requirement.',info:'Open · 1 winner · Voice required',controls:'Enter · Entries · Leave'},
+    ended:{image:'assets/giveaway-r222-ended.webp?v=names2',alt:'Example completed $25 Bizzy giveaway card showing winner Foreign and host Bizzy.',info:'Ended · Example winner: Foreign',controls:'Winners · Details'}
   };
   const stateButtons=[...root.querySelectorAll('[data-r22-state]')];
   for(const button of stateButtons)button.addEventListener('click',()=>{
